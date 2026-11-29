@@ -3,6 +3,7 @@
 main() {
   WORD="SWEATER"
   FOUND=false
+  CHECKLIST=$(setInitialCheckList ${#WORD})
 
   while ! $FOUND; do
     clear
@@ -28,6 +29,14 @@ draw() {
   echo "│"
 
   drawLine $1
+}
+
+setInitialCheckList() {
+  TEMP=()
+  for (( i = 0; i < $1; i++)); do
+    TEMP+=(0)
+  done
+  echo ${TEMP[@]}
 }
 
 main
