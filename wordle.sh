@@ -1,15 +1,20 @@
 #!/bin/bash
 
+WORD="SWEATER"
+
 main() {
-  WORD="SWEATER"
   FOUND=false
-  CHECKLIST=$(setInitialCheckList ${#WORD})
+  ENTRY=""
 
   while ! $FOUND; do
     clear
-    draw ${#WORD} $WORD
-    echo "Enter your guess:"
-    read -p "> " GUESS
+
+    while [ ${#ENTRY} -lt ${#WORD} ]; do
+      IFS= read -rn 1 -s key
+      clear
+      ENTRY+="$key"
+      draw ${#ENTRY} $ENTRY
+    done  
   done
 }
 
@@ -21,22 +26,14 @@ drawLine() {
 }
 
 draw() {
+  echo
   drawLine $1
-
   for (( i = 0; i < $1; i++ )); do
-    echo -n "│ ${WORD:i:1} "
+    echo -n "│ ${ENTRY:i:1} "
   done
   echo "│"
 
   drawLine $1
-}
-
-setInitialCheckList() {
-  TEMP=()
-  for (( i = 0; i < $1; i++)); do
-    TEMP+=(0)
-  done
-  echo ${TEMP[@]}
 }
 
 main
