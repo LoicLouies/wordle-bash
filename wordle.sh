@@ -13,7 +13,11 @@ main() {
       IFS= read -rn 1 -s key
       clear
       ENTRY+="$key"
-      draw ${#ENTRY} $ENTRY
+      drawGuess ${#WORD} $ENTRY
+      drawEmpty ${#WORD}
+      drawEmpty ${#WORD}
+      drawEmpty ${#WORD}
+      drawEmpty ${#WORD}
     done  
   done
 }
@@ -25,15 +29,33 @@ drawLine() {
   echo "+"
 }
 
-draw() {
+drawGuess() {
   echo
   drawLine $1
   for (( i = 0; i < $1; i++ )); do
-    echo -n "│ ${ENTRY:i:1} "
+    if [[ -z ${ENTRY:i:1} ]]; then
+      echo -n "│   "
+    else  
+      echo -n "│ ${ENTRY:i:1} "
+    fi
   done
   echo "│"
 
   drawLine $1
 }
+
+drawEmpty() {
+  drawLine $1
+  for (( i = 0; i < $1; i++ )); do
+    echo -n "│   "
+  done
+  echo "│"
+
+  drawLine $1
+}
+
+##Faire matrice checklist
+##Garder en mémoire les Guess précédents
+
 
 main
